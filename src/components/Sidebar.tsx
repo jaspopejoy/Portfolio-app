@@ -11,9 +11,18 @@ const navigationItems = [
   { label: "Contact", path: "/contact" },
 ];
 
-function Sidebar() {
+interface SidebarProps {
+  isOpen: boolean;
+  onNavigate: () => void;
+}
+
+function Sidebar({ isOpen, onNavigate }: SidebarProps) {
   return (
-    <aside className="sidebar">
+    <aside
+      id="portfolio-sidebar"
+      className={`sidebar ${isOpen ? "sidebar--open" : ""}`}
+    >
+      {" "}
       <div className="sidebar__profile">
         <div className="sidebar__portrait">
           <img src={profileImage} alt="Jason Popejoy" />
@@ -23,13 +32,13 @@ function Sidebar() {
         <p>Application Developer</p>
         <p>IT Support Specialist</p>
       </div>
-
       <nav className="sidebar__navigation" aria-label="Main navigation">
         {navigationItems.map((item) => (
           <NavLink
             key={item.path}
             to={item.path}
             end={item.path === "/"}
+            onClick={onNavigate}
             className={({ isActive }) =>
               isActive ? "nav-link active" : "nav-link"
             }
@@ -38,7 +47,6 @@ function Sidebar() {
           </NavLink>
         ))}
       </nav>
-
       <div className="sidebar__social">
         <a
           href="https://github.com/jaspopejoy"
