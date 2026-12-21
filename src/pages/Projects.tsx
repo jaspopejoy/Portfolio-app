@@ -1,11 +1,18 @@
+import { projects } from "../data/projects";
+import ProjectCard from "../components/ProjectCard";
+
 function Projects() {
   return (
-    <div>
-      <section className="projects-page">
-        <h1>My Projects</h1>
-        <p>Explore my software development projects and work.</p>
-      </section>
-    </div>
+    <section className="projects-page">
+      <h1>My Projects</h1>
+      <p>Explore my software development projects and work.</p>
+
+      <div className="projects-grid">
+        {projects.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
+        ))}
+      </div>
+    </section>
   );
 }
 

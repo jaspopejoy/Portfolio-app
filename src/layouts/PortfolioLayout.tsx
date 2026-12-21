@@ -15,6 +15,8 @@ function PortfolioLayout() {
   useEffect(() => {
     if (!isMenuOpen) return;
 
+    const menuButton = menuButtonRef.current;
+
     document.querySelector<HTMLAnchorElement>("#portfolio-sidebar a")?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -27,7 +29,7 @@ function PortfolioLayout() {
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      menuButtonRef.current?.focus();
+      menuButton?.focus();
     };
   }, [isMenuOpen]);
 

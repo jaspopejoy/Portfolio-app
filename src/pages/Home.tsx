@@ -1,6 +1,24 @@
+import { Link } from "react-router";
+import { useEffect, useState } from "react";
 import Hero from "../components/Hero";
 
+const roleTitles = [
+  "an application developer",
+  "a software developer",
+  "The Curious Engineer",
+];
+
 function Home() {
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setRoleIndex((currentIndex) => (currentIndex + 1) % roleTitles.length);
+    }, 3000);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
+
   return (
     <div>
       <Hero />
@@ -13,8 +31,10 @@ function Home() {
                 <h1>Hi, I'm Jason.</h1>
 
                 <div className="home-intro__role">
-                  <span>I'm an</span>
-                  <span className="home-intro__typed"></span>
+                  <h2 className="home-intro__role-label">I'm</h2>{" "}
+                  <span className="home-intro__typed">
+                    {roleTitles[roleIndex]}
+                  </span>
                 </div>
               </div>
             </div>
@@ -42,13 +62,14 @@ function Home() {
           </div>
 
           <div className="home-intro__footer">
-            <p className="home-intro__tagline">
-              Fueled by coffee, crafted in code, and driven by curiosity.
-            </p>
+            <div className="home-intro__tagline">
+              <p>Turning complex problems into simple, elegant solutions.</p>
+              <p>Fueled by coffee, crafted in code, and driven by curiosity.</p>
+            </div>
 
             <div className="home-intro__actions">
-              <button type="button">Explore My Projects</button>
-              <button type="button">Get in Touch</button>
+              <Link to="/projects">Explore My Projects</Link>
+              <Link to="/contact">Get in Touch</Link>
             </div>
           </div>
         </div>
